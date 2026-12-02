@@ -1,6 +1,6 @@
 # Fizeau — Ряженка rework
 
-> Форк [ppkantorski/Fizeau](https://github.com/ppkantorski/Fizeau) с полной русификацией, системой пресетов и интеграцией [libryazhahand](https://github.com/Dimasick-git/libryazhahand).
+> Форк [ppkantorski/Fizeau](https://github.com/ppkantorski/Fizeau) с полной русификацией, системой пресетов и интеграцией [libryazhahand](https://github.com/Dimasick-git/libryazhahand-deko).
 
 ---
 
@@ -139,7 +139,7 @@ Fizeau/
 
 | Библиотека | Назначение |
 |---|---|
-| [libryazhahand](https://github.com/Dimasick-git/libryazhahand) | Tesla UI (форк libultrahand) |
+| [libryazhahand](https://github.com/Dimasick-git/libryazhahand-deko) | Tesla UI (форк libultrahand) |
 | [inih](https://github.com/benhoyt/inih) | Парсинг .ini файлов |
 | [imgui](https://github.com/ocornut/imgui) | GUI для приложения |
 | [oss-nvjpg](https://github.com/averne/oss-nvjpg) | JPEG для приложения |
