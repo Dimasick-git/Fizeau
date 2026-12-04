@@ -1,6 +1,6 @@
 # Author: Dimasick-git
 #
-# Раз в 6 часов: overlay/lib/libryazhahand -> вершина libryazhahand-deko, проверочная сборка (как в main.yml, без упаковки),
+# Раз в 6 часов: overlay/lib/libryazhahand -> вершина libryazhahand-deko, проверочная сборка (как в main.yml, но make all: упаковке dist нужны 7z и misc/patches),
 # ветка deko-sync и issue «ждёт проверки». В main не пушит — вливает пушер после прогона на консоли.
 # Логика общая для всех оверлеев: Dimasick-git/libryazhahand-deko/.github/workflows/bump-consumer.yml
 name: deko-sync
@@ -36,5 +36,5 @@ jobs:
         make -C "$RUNNER_TEMP/libnx" -j"$(nproc)"
         make -C "$RUNNER_TEMP/libnx" install
         make -C common -j"$(nproc)"
-        make dist -j"$(nproc)"
-        python3 -c "import zipfile; z = zipfile.ZipFile('out/Fizeau.zip'); assert z.testzip() is None; o = z.read('switch/.overlays/Fizeau.ovl'); assert o[16:20] == b'NRO0' and o[-4:] == b'RYZH'"
+        make all -j"$(nproc)"
+        python3 -c "import pathlib; o = next(p for p in pathlib.Path('.').rglob('Fizeau.ovl') if 'out' not in p.parts); d = o.read_bytes(); assert d[16:20] == b'NRO0' and d[-4:] == b'RYZH', o"
